@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Birthday Surprise</title>
+  <style>
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  width: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+  font-family: Georgia, serif;
+  color: #9b5874;
+  padding: 16px;
+}
+
+.welcome {
+  text-align: center;
+  background: #fff7fa;
+  padding: 11px 13px;
+  border: 2px solid #edc4d4;
+  border-radius: 25px;
+  width: calc(100% - 40px);
+  max-width: 229.5px;
+  margin: auto;
+  box-shadow: 0 8px 25px #e7bdcd;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+button {
+  background: #d995b1;
+  color: white;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 25px;
+  font-size: 16px;
+}
+  </style>
+</head>
+<body>
+  <div class="welcome" id="page">
+    <h1>♡ A Little Surprise ♡</h1>
+    <p>Someone made something special for you...</p>
+    <button onclick="showNameScreen()">Open My Surprise 🎀</button>
+  </div>
+
+  <script>
+function addStyles() {
+  if (document.getElementById("birthdayStyles")) return;
+
+  const style = document.createElement("style");
+  style.id = "birthdayStyles";
+
+  style.textContent = `
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: url("https://i.postimg.cc/nrthRkRp/7065888e5dbdf380e9d0cb2d0a2261ae-(1).jpg") center center / cover fixed no-repeat !important;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #page {
+      width: calc(100% - 36px);
+      max-width: 306px;
+      height: auto;
+      margin: auto;
+      padding: 15px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow-wrap: anywhere;
+      background: rgba(255, 247, 250, 0.95);
+      border: 2px solid #f3c5d8;
+      border-radius: 26px;
+      box-shadow: 0 8px 30px rgba(80, 35, 55, 0.25);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+
+    /* Slightly narrower name and secret-entry screens only. */
+    #page.compact-entry {
+      width: 85%;
+      max-width: 260px;
+    }
+
+    /* Compact welcome card; keep the later screens wider and balanced. */
+    #page.welcome {
+      width: calc(100% - 40px);
+      max-width: 229.5px;
+      padding: 11px 13px;
+    }
+
+    #page.welcome h1 {
+      font-size: 16px;
+      white-space: nowrap;
+      margin: 2px 0 5px;
+    }
+
+    #page.welcome p {
+      margin: 4px 0;
+    }
+
+    #page.welcome button {
+      margin: 6px 5px 2px;
+    }
+
+    #page button {
+      background: #df91b0;
+      color: white;
+      border: 0;
+      border-radius: 25px;
+      padding: 9px 16px;
+      margin: 6px 4px;
+      min-height: 40px;
+      max-width: 100%;
+      font-size: clamp(14px, 3.8vw, 16px);
+      line-height: 1.3;
+      cursor: pointer;
+    }
+
+    #page input {
+      padding: 10px 13px;
+      border: 1px solid #e9a9c2;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 310px;
+      margin: 8px auto;
+      font-size: 15px;
+      display: block;
+    }
+
+    #page h1 {
+      font-size: clamp(17px, 4.7vw, 27px);
+      line-height: 1.2;
+      margin: 7px 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+
+    #page h2 {
+      font-size: clamp(16px, 4.1vw, 22px);
+      line-height: 1.25;
+      margin: 6px 0;
+      max-width: 100%;
+      text-wrap: balance;
+    }
+
+    #page h3 {
+      font-size: clamp(16px, 4vw, 20px);
+      margin: 6px 0;
+    }
+
+    #page p {
+      font-size: clamp(14px, 3.8vw, 16px);
+      line-height: 1.4;
+      max-width: 100%;
+      margin: 6px 0;
+    }
+
+    .memory-photo {
+      width: min(88%, 350px);
+      max-height: 42svh;
+      object-fit: contain;
+      border-radius: 24px;
+      border: 4px solid #f3c5d8;
+      margin: 12px auto;
+      display: block;
+    }
+
+    .letter-card {
+      background: #fff7fa;
+      padding: clamp(15px, 4vw, 22px);
+      border-radius: 20px;
+      border: 1px solid #edc4d4;
+      text-align: left;
+      line-height: 1.8;
+      margin: 14px auto;
+      width: 100%;
+      max-width: 420px;
+      overflow-wrap: anywhere;
+    }
+
+    .letter-card p {
+      font-size: clamp(14px, 3.8vw, 16px) !important;
+      line-height: 1.5 !important;
+      margin: 7px 0;
+    }
+
+    .hug-scene {
+      width: 100%;
+      height: clamp(150px, 35vw, 210px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      overflow: hidden;
+      position: relative;
+      font-size: clamp(48px, 15vw, 65px);
+    }
+
+    .kitty, .daniel {
+      display: inline-block;
+    }
+
+    .kitty {
+      animation: kittyHug 2s infinite alternate;
+    }
+
+    .daniel {
+      animation: danielHug 2s infinite alternate;
+    }
+
+    @keyframes kittyHug {
+      from { transform: translateX(-35px) rotate(-5deg); }
+      to { transform: translateX(12px) rotate(5deg); }
+    }
+
+    @keyframes danielHug {
+      from { transform: translateX(35px) rotate(5deg); }
+      to { transform: translateX(-12px) rotate(-5deg); }
+    }
+
+    .hearts {
+      animation: floatHearts 1.5s infinite alternate;
+    }
+
+    @keyframes floatHearts {
+      from { transform: translateY(8px); opacity: .5; }
+      to { transform: translateY(-18px); opacity: 1; }
+    }
+
+    .confetti {
+      font-size: clamp(28px, 9vw, 38px);
+      animation: pop .7s infinite alternate;
+    }
+
+    @keyframes pop {
+      from { transform: scale(.8) rotate(-10deg); }
+      to { transform: scale(1.2) rotate(10deg); }
+    }
+
+    .gift {
+      font-size: clamp(75px, 22vw, 100px);
+      cursor: pointer;
+      animation: giftBounce 1s infinite alternate;
+    }
+
+    @keyframes giftBounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-12px); }
+    }
+
+    #realCake {
+      width: min(88%, 350px);
+      max-height: 42svh;
+      object-fit: contain;
+      display: block;
+      margin: 14px auto;
+      border-radius: 20px;
+      border: 4px solid #f3c5d8;
+      cursor: pointer;
+    }
+
+    .voice-card {
+      background: #fff7fa;
+      border: 2px solid #f3c5d8;
+      border-radius: 25px;
+      padding: clamp(16px, 4vw, 25px) 15px;
+      margin: 14px auto;
+      width: 100%;
+      max-width: 350px;
+      box-shadow: 0 5px 18px #e9a9c244;
+    }
+
+    .voice-icon {
+      font-size: clamp(42px, 12vw, 55px);
+      animation: giftBounce 1s infinite alternate;
+    }
+
+    .voice-play {
+      background: #df91b0;
+      color: white;
+      border: 0;
+      border-radius: 30px;
+      padding: 13px 22px;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    .balloon-box {
+      position: relative;
+      width: 95%;
+      max-width: 370px;
+      margin: 14px auto;
+    }
+
+    .balloon-picture {
+      width: 100%;
+      display: block;
+      border-radius: 20px;
+    }
+
+    #page .balloon-box button.balloon-hit {
+      position: absolute !important;
+      top: 0 !important;
+      height: 100% !important;
+      width: 50% !important;
+      background: transparent !important;
+      color: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+      font-size: 0 !important;
+      opacity: 1 !important;
+      cursor: pointer;
+    }
+
+    #page .balloon-box button.balloon-hit.left {
+      left: 0 !important;
+    }
+
+    #page .balloon-box button.balloon-hit.right {
+      right: 0 !important;
+    }
+
+    .wish-card {
+      background: #fff7fa;
+      border: 1px solid #edc4d4;
+      border-radius: 18px;
+      padding: 15px;
+      margin: 12px auto;
+      width: 100%;
+      max-width: 350px;
+      line-height: 1.8;
+    }
+
+    .wish-next {
+      display: none;
+    }
+
+    .next-voice {
+      margin-top: 18px;
+    }
+
+    iframe.voice-frame {
+      width: 100%;
+      height: 90px;
+      border: 0;
+      border-radius: 12px;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 380px) {
+      #page {
+        width: calc(100% - 28px);
+        padding: 13px;
+      }
+
+      #page h1 { font-size: clamp(16px, 4.5vw, 23px); }
+      #page h2 { font-size: clamp(15px, 3.9vw, 20px); }
+
+      .letter-card {
+        padding: 14px;
+      }
+
+      #page button {
+        padding: 11px 16px;
+      }
+    }
+  `;
+
+  document.head.appendChild(style);
+}
+
+/* PAGE HELPER */
+
+function renderPage(content) {
+  const page = document.getElementById("page");
+  page.classList.remove("welcome", "compact-entry");
+  page.innerHTML = content;
+}
+
+/* FIRST BUTTON */
+
+function nextPage() {
+  showNameScreen();
+}
+
+function showNameScreen() {
+  addStyles();
+  showNameEntry();
+}
+
+/* NAME PAGE */
+
+function showNameEntry() {
+  renderPage(`
+    <h1 style="white-space:nowrap;font-size:clamp(16px,4.5vw,25px)">Enter Your Name 🎀</h1>
+    <h2 style="white-space:nowrap;font-size:clamp(15px,4vw,21px)">Kuchuuu Puchuuu 😻🌷</h2>
+    <p>What's your name? 🥺</p>
+    <input id="guestName" placeholder="Enter your name...">
+    <br>
+    <button onclick="startBirthday()">Continue 🤍</button>
+  `);
+  document.getElementById("page").classList.add("compact-entry");
+}
+
+function startBirthday() {
+  const name = document.getElementById("guestName").value.trim();
+
+  if (!name) {
+    alert("Pehle apna naam toh likho! 😝");
+    return;
+  }
+
+  window.guestName = name;
+  showChapter22();
+}
+
+function escapeName(name) {
+  const div = document.createElement("div");
+  div.textContent = name;
+  return div.innerHTML;
+}
+
+function showChapter22() {
+  renderPage(`
+    <h1>♡ Chapter 22 ♡</h1>
+    <h2>Happy Birthday, ${escapeName(window.guestName)}! 🎂</h2>
+    <p>A little surprise is waiting for you 🤍</p>
+    <button onclick="showPassword()">Continue 🎀</button>
+  `);
+}
+
+function showPassword() {
+  renderPage(`
+    <h1>♡ Secret Entry ♡</h1>
+    <p>Enter your special nickname 💗</p>
+    <input id="pass" placeholder="Your nickname">
+    <p id="error"></p>
+    <button onclick="checkPassword()">Unlock ♡</button>
+  `);
+  document.getElementById("page").classList.add("compact-entry");
+}
+
+function checkPassword() {
+  const password = document.getElementById("pass").value.trim();
+
+  if (password.toLowerCase() === "surty") {
+    openLetter();
+  } else {
+    document.getElementById("error").innerHTML = "Ary pagal admi 😂";
+  }
+}
+
+function openLetter() {
+  renderPage(`
+    <div style="font-size:40px">🤍🥺🌷🫶</div>
+
+    <div class="letter-card">
+      <h2>A little surprise for you 🤍🥺🌷🫶</h2>
+      <p>Hehe aj apka birthday hai I'm soooo super duper excited for your birthday ap sy zyda mujhy Khushi ho rha hai k q k me Kitna lucky ho k ap Meri life me ayeeeee or itniiii pyriii siiii cute siiii smile ly k is duniya me aye aj k din or second Meri life me ayeee Meri Dua hai k Allah Tala apko hamesha asw hi Khush rakhy or chahy mery sath or mery baghair me Chahta ap life me bhut successful or axhy admi ho jo abhi hi itny axhy ho wasy hi hamesha rho Baki Meri Dua or me ap k sath hamesha hai I'm always with you till my last breath ase hi Khush rho bs mery sath me ap sy bhut zyda Pyr krta ho or hamesha asa hi krta rhonga Inshallah once again Meri birthday meriiii paruuuuu sa cutuuuu sa bachaaa 😻😻😻🌷😭🫂🌻💋💋</p>
+    </div>
+
+    <button onclick="showBaby()">You wanna see my baby? 🥺🎀</button>
+  `);
+}
+
+function showBaby() {
+  renderPage(`
+    <h1>♡ Little Shehzada ♡</h1>
+    <img class="memory-photo" src="https://i.postimg.cc/X7GNZ2L1/WA-1795612352116.jpg">
+    <h2>Dekho kitna Pyra or cutuuuu sa shehzada hai Mera aj itna bara hogya 🤍🥹😻</h2>
+    <button onclick="showSurty()">Ab ap ek surty admi ko dekhna chahty ho??? 😝😝</button>
+  `);
+}
+
+function showSurty() {
+  renderPage(`
+    <h1>♡ The Surty Admi ♡</h1>
+    <img class="memory-photo" src="https://i.postimg.cc/tCTkF6nY/IMG-20261026-230026-192.jpg">
+    <h2>Yh dakho yh wohi massom bacha hai Jo abhi itna surta hogya hai 🤣💋💋💋</h2>
+    <button onclick="showFavourite()">Or ab yh Meri fav picture hai 🥹💗</button>
+  `);
+}
+
+function showFavourite() {
+  renderPage(`
+    <h1>♡ My Favourite Picture ♡</h1>
+    <img class="memory-photo" src="https://i.postimg.cc/ZKt35yFJ/Screenshot-20260608-191622.png">
+    <h2>Inshallah ak din real me bhi ase picture lain gy 🥹🫶🏻🤍🌻</h2>
+    <button onclick="showHug()">Need a hug? 🥺🫂</button>
+  `);
+}
+
+function showHug() {
+  renderPage(`
+    <h1>♡ A Little Hug For You ♡</h1>
+    <p>Look who's here! 🥺🎀</p>
+
+    <div class="hug-scene">
+      <span class="kitty">🐱🎀</span>
+      <span class="daniel">🐱💙</span>
+    </div>
+
+    <div class="hearts" style="font-size:35px">💗 💕 💗 💖</div>
+    <h2>A little hug, just for you! 🤍🫂</h2>
+    <button onclick="showCelebration()">Ab thori celebration bhi ho jaye? 🎂🎊</button>
+  `);
+}
+
+function showCelebration() {
+  renderPage(`
+    <h1>♡ Our Celebration ♡</h1>
+    <img class="memory-photo" src="https://i.postimg.cc/fTqvTbyQ/1795613906946.jpg">
+    <h2>Abhi AI sy Kam Chala but I wish hm sath me ase hu celebrate kerain 💋💋🥹🌻🌻</h2>
+    <button onclick="showCake()">Ak solo cut ho jaye? 🎂😝</button>
+  `);
+}
+
+function showCake() {
+  renderPage(`
+    <h1>♡ Birthday Cake ♡</h1>
+    <p>Make a wish! 🥹🌷</p>
+    <p>Tap the cake to celebrate! 💗</p>
+
+    <img id="realCake"
+      src="https://i.postimg.cc/hGGhrNdD/WA-1795622059605.jpg"
+      alt="Birthday Cake"
+      onclick="celebrateCake()">
+
+    <p id="cakeMessage">Tap the cake to celebrate! 🥹🎂</p>
+  `);
+}
+
+function celebrateCake() {
+  renderPage(`
+    <h1>YAYYYY! 🎉</h1>
+    <div class="confetti">🎊 🎉 ✨ 🎊</div>
+    <h2>Happy Birthday! 🎂🥳</h2>
+    <p>Allah Tala ap ki sari jaiz duain kabool farmain asw hi Khush rho 🤍🌻</p>
+    <button onclick="showGiftIntro()">Cake celebration ho gai ab ak gift bhi ho jaye 🎁</button>
+  `);
+}
+
+function showGiftIntro() {
+  renderPage(`
+    <h1>♡ A Little Gift For You ♡</h1>
+    <p>Something special is waiting! 🎀</p>
+    <button onclick="showGiftBox()">Open your gift 🎁</button>
+  `);
+}
+
+function showGiftBox() {
+  renderPage(`
+    <h1>♡ Just For You ♡</h1>
+    <p>Tap the gift 🎀</p>
+    <div class="gift" onclick="openGift()">🎁</div>
+  `);
+}
+
+function openGift() {
+  renderPage(`
+    <h1>♡ Surprise! ♡</h1>
+    <img class="memory-photo" src="https://i.postimg.cc/TwSDvKQ0/f7b73484c7e4b81e790aeab2df238e36.jpg">
+    <h2>agr address dy dety to aj real me bhajwa deta lakin dheet ho ap bhut 🙂</h2>
+    <button onclick="showFinalLetter()">Okie last one 🥺🤍</button>
+  `);
+}
+
+function showFinalLetter() {
+  renderPage(`
+    <div class="letter-card">
+      <h2 style="text-align:center">My first and last wish is only you 🤍🥹🌻🌷😻</h2>
+      <p>I WISH HUM HAMESHA ASW HI SATH RAHAIN CHAHY LARAI HO YA KUCH BHI HO LAKIN KABHI HUM AK DOSRY SY ALAG NA HO MUJHY AP BHUT PASSAND HO BHUT ZYDA PASSAND HO OR KOHI NHI HAI AP K JASA AP BHUT PYRYYYY OR MERY CUUTYYYY SIII BABY GURL HO MERI DUA HAI AP APNI ZINDAGI ME BHUT KAMIYAB HO OR ACHY INSNAN BANO JO AP ALREADY HO HAMESHA ASE HI RHO MERY SATH HM DONO INSHALLAH NASEEB RAHA TO MILAIN GY BAKI ALLAH JANTA HAI KHUSH RHO HAMESHA SMILE SIRF AP K LIYE BANI HAI BAKI I LOVE YOU SOOOO MUCH MORE THAN ANYTHING MERI BABY GURL 🤍🥹🥹🌻🌻🌷💋💋</p>
+    </div>
+
+    <div style="font-size:40px">🤍🥹🌻🌷😻</div>
+    <h2>The End 🎀</h2>
+    <button onclick="showVoiceQuestion()">Wait baby baby next kro 🥺🤍</button>
+  `);
+}
+
+function showVoiceQuestion() {
+  renderPage(`
+    <div class="voice-card">
+      <div class="voice-icon">💌</div>
+      <h2>A special voice note for you</h2>
+      <p>Do you wanna listen? 🥺</p>
+      <button onclick="showReady()">Yes 🤍</button>
+      <button onclick="skipVoice()">Not 🙈</button>
+    </div>
+  `);
+}
+
+function skipVoice() {
+  renderPage(`
+    <h1>That's okay! 🤍</h1>
+    <p>Hope you liked your little surprise 🥹🌷</p>
+    <button onclick="showBalloonWishes()">Tap for the next one baby 🥹💋</button>
+  `);
+}
+
+function showReady() {
+  renderPage(`
+    <div class="voice-card">
+      <div class="voice-icon">🎧</div>
+      <h1>Ready? 🥹</h1>
+      <p>A little something from me 🤍</p>
+      <button onclick="showVoicePlayer()">I'm Ready 💗</button>
+    </div>
+  `);
+}
+
+function showVoicePlayer() {
+  window.voicePlayed = false;
+
+  renderPage(`
+    <div class="voice-card">
+      <div class="voice-icon">🎀🎧💗</div>
+      <h2>Your voice is here 🥹</h2>
+      <h3>This is for my birthday boy 🤍</h3>
+
+      <button class="voice-play" onclick="playMyVoice()">▶ Play My Voice 💗</button>
+
+      <div id="voiceHolder"></div>
+      <p id="voiceStatus">Listen carefully 🥺🌷</p>
+
+      <button class="next-voice" onclick="showBalloonWishes()">Tap for the next one baby 🥹💋</button>
+    </div>
+  `);
+}
+
+function playMyVoice() {
+  if (window.voicePlayed) return;
+
+  window.voicePlayed = true;
+
+  document.getElementById("voiceHolder").innerHTML = `
+    <iframe class="voice-frame"
+      src="https://drive.google.com/file/d/1XJGdJrRwUjnMBSLXKXskZXDzaiMSoPx0/preview"
+      allow="autoplay">
+    </iframe>
+  `;
+
+  document.getElementById("voiceStatus").innerHTML =
+    "Just for you 🤍🥹";
+}
+
+function showBalloonWishes() {
+  window.wishOneDone = false;
+  window.wishTwoDone = false;
+
+  renderPage(`
+    <h1>♡ Two Little Wishes For You ♡</h1>
+    <p>Tap the balloons to unlock your wishes 🥹</p>
+
+    <div class="balloon-box">
+      <img class="balloon-picture"
+        src="https://i.postimg.cc/c1XwPGc9/IMG-20261126-WA0002.jpg"
+        alt="Two balloons">
+
+      <button type="button" class="balloon-hit left"
+        aria-label="First balloon"
+        onclick="openBalloonWish(1)"></button>
+
+      <button type="button" class="balloon-hit right"
+        aria-label="Second balloon"
+        onclick="openBalloonWish(2)"></button>
+    </div>
+
+    <div id="wishOne"></div>
+    <div id="wishTwo"></div>
+
+    <button id="wishNext" class="wish-next"
+      onclick="finishWishes()">Continue 🤍</button>
+  `);
+}
+
+function openBalloonWish(number) {
+  if (number === 1 && !window.wishOneDone) {
+    window.wishOneDone = true;
+
+    document.getElementById("wishOne").innerHTML = `
+      <div class="wish-card">
+        <h2>♡ Wish 1 ♡</h2>
+        <p>May Allah bless you with endless happiness, success and everything your heart wishes for. 🤍🌷</p>
+      </div>
+    `;
+  }
+
+  if (number === 2 && !window.wishTwoDone) {
+    window.wishTwoDone = true;
+
+    document.getElementById("wishTwo").innerHTML = `
+      <div class="wish-card">
+        <h2>♡ Wish 2 ♡</h2>
+        <p>May we always stay together, no matter what life brings, and never become strangers to each other. 🥹🫶🏻</p>
+      </div>
+    `;
+  }
+
+  if (window.wishOneDone && window.wishTwoDone) {
+    document.getElementById("wishNext").style.display = "inline-block";
+  }
+}
+
+/* LAST LETTER */
+
+function finishWishes() {
+  renderPage(`
+    <h1>Okay, That's Enough For Today 🤍</h1>
+
+    <div class="letter-card">
+      <p>
+        HAPPY BIRTHDAY AGAIN MERA BACHA AJ MERA BETA 22 KA HOGYA HAI INSHALLAH AGR HM AGY BHI SATH RHY TO OR AXHY SY CELEBRATE KERAIN GY BAKI ME KOHI ITNA PROFESSIONAL NHI HO ASA CHEZ ME TO JUGE NHI KRNA BAKI MENE FIRST TRY KI HAI BS JUST A LITTLE BIRTHDAY WISH FROM MY SIDE I WISH AGR MUJHY ADDRESS PATA HOTA TO ME GIFT BHI BHAJ DETA LAKIN AP NY MUJHY KHUD NHI DIYA OR JIS K LIYE ME AP SY THORA NARAZ BHI HO LAKIN HAMARI NARAZGI ASE HI CHLTI RHY GA LAKIN I HOPE HUM KABHI ALAG NA HO KISI GHALTI YA MISUNDERSTANDING KI WAJA SY BAKI AJ APKA DAY HAI KHUSH RHO ASE HI HAMESHA OR ALLAH TALA APKO BHUT SUCCESSFUL ADMI BANAIN IN FUTURE BAKI AP MERY LIYE MERY KUCHUUU PUCHUUUU OR SURTY HI RHO GY MWAH I LOVE YOU SOOOO MUCH 💋💋😻🥹🫶🏻🌻🌻🌻❤️‍🔥🌷
+      </p>
+    </div>
+
+    <div style="font-size:40px">🤍🥹🌻🌷😻</div>
+    <button onclick="showFinalEnding()">Finish 🤍</button>
+  `);
+}
+
+/* FINAL ENDING */
+
+function showFinalEnding() {
+  renderPage(`
+    <div class="voice-card">
+      <div style="font-size:55px">💗🌷🥹</div>
+      <h1>That's All For You 🤍</h1>
+      <p>I hope this little surprise made you happy! 🥹</p>
+      <h2>Happy Birthday once again! 🎂</h2>
+      <div style="font-size:35px">🌻🫶🏻😻🤍</div>
+    </div>
+  `);
+}
+
+/* MAKE HTML BUTTON FUNCTIONS ACCESSIBLE */
+
+window.showNameScreen = showNameScreen;
+window.nextPage = nextPage;
+
+addStyles();
+  </script>
+</body>
+</html>
